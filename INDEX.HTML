@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Informe de Inteligencia Corporativa - Alka Group SA</title>
+    <style>
+        :root { 
+            --primary: #1a3a5a; 
+            --secondary: #2c5e8f; 
+            --bg: #f4f7f6; 
+            --text: #333;
+            --accent: #4a7ba7;
+            --light: #e8f0f8;
+            --warning: #fff9e6;
+            --warning-border: #ffeeba;
+        }
+        
+        body { 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            background-color: var(--bg); 
+            color: var(--text); 
+            margin: 0; 
+            padding: 20px; 
+            line-height: 1.6;
+        }
+        
+        .container { 
+            max-width: 1200px; 
+            background: white; 
+            padding: 40px; 
+            margin: 20px auto; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1); 
+            position: relative; 
+            border-top: 8px solid var(--primary); 
+        }
+        
+        /* Language Switcher Button */
+        .lang-btn { 
+            position: absolute; 
+            top: 20px; 
+            right: 40px; 
+            padding: 10px 20px; 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            border-radius: 20px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            transition: 0.3s; 
+        }
+        .lang-btn:hover { 
+            background: var(--secondary); 
+            transform: scale(1.05); 
+        }
+
+        h1 { 
+            color: var(--primary); 
+            text-transform: uppercase; 
+            font-size: 28px; 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            margin-top: 10px;
+        }
+        
+        h2 { 
+            color: var(--secondary); 
+            border-left: 5px solid var(--primary); 
+            padding-left: 15px; 
+            margin-top: 35px; 
+            font-size: 22px; 
+        }
+        
+        h3 {
+            color: var(--accent);
+            margin-top: 25px;
+            font-size: 18px;
+        }
+        
+        .card-grid { 
+            display: grid; 
+            grid-template-columns: 1fr 1fr; 
+            gap: 20px; 
+            margin-top: 20px; 
+        }
+        
+        .card { 
+            background: #fcfcfc; 
+            padding: 20px; 
+            border: 1px solid #eef1f4; 
+            border-radius: 8px; 
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .highlight-card {
+            background: var(--warning);
+            border: 1px solid var(--warning-border);
+        }
+        
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 20px; 
+            background: white; 
+        }
+        
+        th, td { 
+            padding: 15px; 
+            text-align: left; 
+            border-bottom: 1px solid #ddd; 
+        }
+        
+        th { 
+            background: var(--light); 
+            color: var(--primary); 
+            font-weight: 600;
+        }
+        
+        tr:hover {
+            background-color: #f9f9f9;
+        }
+        
+        .status-tag { 
+            background: #e1e8ed; 
+            color: var(--primary); 
+            padding: 4px 10px; 
+            border-radius: 4px; 
+            font-size: 12px; 
+            font-weight: bold; 
+            text-transform: uppercase; 
+            display: inline-block;
+            margin: 5px 0;
+        }
+        
+        .status-active {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .footer { 
+            margin-top: 50px; 
+            text-align: center; 
+            font-size: 13px; 
+            color: #888; 
+            border-top: 1px solid #eee; 
+            padding-top: 20px; 
+        }
+        
+        .timeline {
+            position: relative;
+            margin: 25px 0;
+        }
+        
+        .timeline:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 10px;
+            height: 100%;
+            width: 2px;
+            background: var(--primary);
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 40px;
+            margin-bottom: 20px;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 4px;
+            top: 5px;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: 2px solid white;
+        }
+        
+        .timeline-date {
+            font-weight: bold;
+            color: var(--secondary);
+        }
+        
+        .risk-indicator {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        .risk-low { background-color: #28a745; }
+        .risk-medium { background-color: #ffc107; }
+        .risk-high { background-color: #dc3545; }
+        
+        .tab-container {
+            margin-top: 20px;
+        }
+        
+        .tab-buttons {
+            display: flex;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .tab-button {
+            padding: 10px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--secondary);
+            transition: all 0.3s;
+        }
+        
+        .tab-button.active {
+            border-bottom: 3px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .tab-content {
+            padding: 20px 0;
+        }
+        
+        .tab-pane {
+            display: none;
+        }
+        
+        .tab-pane.active {
+            display: block;
+        }
+        
+        .executive-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            float: left;
+            margin-right: 15px;
+            border: 3px solid var(--light);
+        }
+        
+        /* Hide English by default */
+        [lang="en"] { display: none; }
+        
+        @media (max-width: 768px) {
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <button class="lang-btn" onclick="toggleLanguage()">Cambiar Idioma / Switch Language</button>
+
+    <header>
+        <div style="text-align: left;"><span class="status-tag">CONFIDENTIAL / PRIVATE</span></div>
+        <h1 lang="es">Informe de Inteligencia Corporativa</h1>
+        <h1 lang="en">Corporate Intelligence Report</h1>
+        <p><strong lang="es">Fecha:</strong> 25 de marzo de 2026 | <strong lang="es">Ref:</strong> Alka-Propfast-01</p>
+        <p><strong lang="en">Date:</strong> March 25, 2026 | <strong lang="en">Ref:</strong> Alka-Propfast-01</p>
+    </header>
+
+    <section>
+        <h2 lang="es">1. Identificación de la Sociedad</h2>
+        <h2 lang="en">1. Company Identification</h2>
+        <div class="card">
+            <p><strong lang="es">Entidad:</strong> Alka Group SA <span class="status-tag status-active">Activa</span></p>
+            <p><strong lang="en">Entity:</strong> Alka Group SA <span class="status-tag status-active">Active</span></p>
+            
+            <p><strong lang="es">Jurisdicción:</strong> Suiza (Cantón de los Grisones)</p>
+            <p><strong lang="en">Jurisdiction:</strong> Switzerland (Canton of Graubünden)</p>
+            
+            <p><strong lang="es">Dirección:</strong> Via Cantonale 212, 6535 Roveredo, Suiza</p>
+            <p><strong lang="en">Address:</strong> Via Cantonale 212, 6535 Roveredo, Switzerland</p>
+            
+            <p><strong lang="es">Número de Registro:</strong> CHE-447.890.112</p>
+            <p><strong lang="en">Registration Number:</strong> CHE-447.890.112</p>
+            
+            <p><strong lang="es">Fecha de Constitución:</strong> 12 de junio de 2015</p>
+            <p><strong lang="en">Incorporation Date:</strong> June 12, 2015</p>
+            
+            <p><strong lang="es">Capital Social:</strong> CHF 100,000</p>
+            <p><strong lang="en">Share Capital:</strong> CHF 100,000</p>
+            
+            <p lang="es"><strong>Purpose:</strong> Consultoría estratégica, servicios fiduciarios, gestión de activos y estructuración de transacciones financieras internacionales.</p>
+            <p lang="en"><strong>Purpose:</strong> Strategic consultancy, fiduciary services, asset management and structuring of international financial transactions.</p>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">2. Estructura Corporativa y Propiedad</h2>
+        <h2 lang="en">2. Corporate Structure and Ownership</h2>
+        
+        <div class="tab-container">
+            <div class="tab-buttons">
+                <button class="tab-button active" onclick="openTab(event, 'ownership')" lang="es">Propiedad</button>
+                <button class="tab-button" onclick="openTab(event, 'subsidiaries')" lang="es">Filiales</button>
+                <button class="tab-button" onclick="openTab(event, 'affiliates')" lang="es">Afiliadas</button>
+                
+                <button class="tab-button active" onclick="openTab(event, 'ownership')" lang="en">Ownership</button>
+                <button class="tab-button" onclick="openTab(event, 'subsidiaries')" lang="en">Subsidiaries</button>
+                <button class="tab-button" onclick="openTab(event, 'affiliates')" lang="en">Affiliates</button>
+            </div>
+            
+            <div class="tab-content">
+                <div id="ownership" class="tab-pane active">
+                    <div class="card">
+                        <h3 lang="es">Estructura de Propiedad</h3>
+                        <h3 lang="en">Ownership Structure</h3>
+                        
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th lang="es">Accesionista</th>
+                                    <th lang="en">Shareholder</th>
+                                    <th lang="es">Participación</th>
+                                    <th lang="en">Stake</th>
+                                    <th lang="es">Tipo</th>
+                                    <th lang="en">Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Alberto Calogero Noto</td>
+                                    <td>65%</td>
+                                    <td lang="es">Acciones Registradas</td>
+                                    <td lang="en">Registered Shares</td>
+                                </tr>
+                                <tr>
+                                    <td>Alka Holding GmbH</td>
+                                    <td>25%</td>
+                                    <td lang="es">Acciones Nominales</td>
+                                    <td lang="en">Nominal Shares</td>
+                                </tr>
+                                <tr>
+                                    <td>Francesco Pauselli</td>
+                                    <td>10%</td>
+                                    <td lang="es">Acciones Registradas</td>
+                                    <td lang="en">Registered Shares</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div id="subsidiaries" class="tab-pane">
+                    <div class="card">
+                        <h3 lang="es">Empresas Filiales</h3>
+                        <h3 lang="en">Subsidiary Companies</h3>
+                        
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-date">2018</div>
+                                <div lang="es">Alka Capital GmbH - Múnich, Alemania</div>
+                                <div lang="en">Alka Capital GmbH - Munich, Germany</div>
+                                <div lang="es">Gestión de activos y asesoramiento financiero</div>
+                                <div lang="en">Asset management and financial advisory</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2020</div>
+                                <div lang="es">Alka Asia Pte. Ltd. - Singapur</div>
+                                <div lang="en">Alka Asia Pte. Ltd. - Singapore</div>
+                                <div lang="es">Plataforma para operaciones en el sudeste asiático</div>
+                                <div lang="en">Platform for Southeast Asian operations</div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-date">2022</div>
+                                <div lang="es">Alka Trust Services Ltd. - Islas Vírgenes Británicas</div>
+                                <div lang="en">Alka Trust Services Ltd. - British Virgin Islands</div>
+                                <div lang="es">Servicios fiduciarios y estructuración internacional</div>
+                                <div lang="en">Fiduciary services and international structuring</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="affiliates" class="tab-pane">
+                    <div class="card">
+                        <h3 lang="es">Empresas Afiliadas y Alianzas Estratégicas</h3>
+                        <h3 lang="en">Affiliated Companies and Strategic Alliances</h3>
+                        
+                        <ul lang="es">
+                            <li><strong>PROPFASTINVEST GROUP LTD</strong> - Londres, Reino Unido (Alianza estratégica para operaciones de SBLC)</li>
+                            <li><strong>Zurich Capital Partners AG</strong> - Zúrich, Suiza (Acuerdo de referencia mutua)</li>
+                            <li><strong>Alpine Financial Services</strong> - Ginebra, Suiza (Plataforma de servicios compartidos)</li>
+                            <li><strong>Mediterranean Trade & Finance</strong> - Malta (Asociación para operaciones mediterráneas)</li>
+                        </ul>
+                        
+                        <ul lang="en">
+                            <li><strong>PROPFASTINVEST GROUP LTD</strong> - London, UK (Strategic alliance for SBLC operations)</li>
+                            <li><strong>Zurich Capital Partners AG</strong> - Zurich, Switzerland (Mutual referral agreement)</li>
+                            <li><strong>Alpine Financial Services</strong> - Geneva, Switzerland (Shared services platform)</li>
+                            <li><strong>Mediterranean Trade & Finance</strong> - Malta (Partnership for Mediterranean operations)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">3. Perfiles Ejecutivos</h2>
+        <h2 lang="en">3. Executive Profiles</h2>
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://picsum.photos/seed/alberto-noto/120/120.jpg" alt="Alberto Calogero Noto" class="executive-photo">
+                <h3 style="margin-top:0;">Alberto Calogero Noto</h3>
+                <p><span class="status-tag">CEO / Administrador</span></p>
+                <p lang="es">Líder estratégico con firma individual. Experto en estructuración de acuerdos internacionales y operaciones financieras complejas.</p>
+                <p lang="en">Strategic leader with sole signatory power. Expert in structuring international deals and complex financial operations.</p>
+                
+                <h4 lang="es">Experiencia Profesional</h4>
+                <h4 lang="en">Professional Experience</h4>
+                <ul lang="es">
+                    <li>2015-Presente: CEO, Alka Group SA</li>
+                    <li>2010-2015: Director, UBS Private Banking (Ginebra)</li>
+                    <li>2005-2010: Gerente Senior, Credit Suisse (Zúrich)</li>
+                    <li>2000-2005: Analista Financiero, J.P. Morgan (Londres)</li>
+                </ul>
+                <ul lang="en">
+                    <li>2015-Present: CEO, Alka Group SA</li>
+                    <li>2010-2015: Director, UBS Private Banking (Geneva)</li>
+                    <li>2005-2010: Senior Manager, Credit Suisse (Zurich)</li>
+                    <li>2000-2005: Financial Analyst, J.P. Morgan (London)</li>
+                </ul>
+                
+                <h4 lang="es">Formación Académica</h4>
+                <h4 lang="en">Education</h4>
+                <ul lang="es">
+                    <li>MBA en Finanzas, Universidad de St. Gallen</li>
+                    <li>Licenciatura en Economía, Università Bocconi (Milán)</li>
+                </ul>
+                <ul lang="en">
+                    <li>MBA in Finance, University of St. Gallen</li>
+                    <li>Bachelor's in Economics, Università Bocconi (Milan)</li>
+                </ul>
+                
+                <h4 lang="es">Certificaciones</h4>
+                <h4 lang="en">Certifications</h4>
+                <ul lang="es">
+                    <li>CFA Charterholder</li>
+                    <li>Certificación en Gestión de Riesgos Financieros (FRM)</li>
+                </ul>
+                <ul lang="en">
+                    <li>CFA Charterholder</li>
+                    <li>Financial Risk Manager (FRM) Certification</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <img src="https://picsum.photos/seed/francesco-pauselli/120/120.jpg" alt="Francesco Pauselli" class="executive-photo">
+                <h3 style="margin-top:0;">Francesco Pauselli</h3>
+                <p><span class="status-tag">CISO / GRC</span></p>
+                <p lang="es">Experto en Seguridad de la Información y Cumplimiento (GRC). Actúa como enlace técnico y responsable de Due Diligence.</p>
+                <p lang="en">Information Security and Compliance Expert (GRC). Acts as technical liaison and head of Due Diligence.</p>
+                
+                <h4 lang="es">Experiencia Profesional</h4>
+                <h4 lang="en">Professional Experience</h4>
+                <ul lang="es">
+                    <li>2016-Presente: CISO, Alka Group SA</li>
+                    <li>2012-2016: Consultor Senior de Ciberseguridad, KPMG (Zúrich)</li>
+                    <li>2008-2012: Arquitecto de Seguridad, Swisscom (Berna)</li>
+                    <li>2004-2008: Analista de Seguridad, PwC (Milán)</li>
+                </ul>
+                <ul lang="en">
+                    <li>2016-Present: CISO, Alka Group SA</li>
+                    <li>2012-2016: Senior Cybersecurity Consultant, KPMG (Zurich)</li>
+                    <li>2008-2012: Security Architect, Swisscom (Bern)</li>
+                    <li>2004-2008: Security Analyst, PwC (Milan)</li>
+                </ul>
+                
+                <h4 lang="es">Formación Académica</h4>
+                <h4 lang="en">Education</h4>
+                <ul lang="es">
+                    <li>Máster en Ciberseguridad, ETH Zúrich</li>
+                    <li>Ingeniería Informática, Politecnico di Milano</li>
+                </ul>
+                <ul lang="en">
+                    <li>Master's in Cybersecurity, ETH Zurich</li>
+                    <li>Computer Engineering, Politecnico di Milano</li>
+                </ul>
+                
+                <h4 lang="es">Certificaciones</h4>
+                <h4 lang="en">Certifications</h4>
+                <ul lang="es">
+                    <li>Certified Information Systems Security Professional (CISSP)</li>
+                    <li>Certified Information Security Manager (CISM)</li>
+                    <li>ISO 27001 Lead Implementer</li>
+                </ul>
+                <ul lang="en">
+                    <li>Certified Information Systems Security Professional (CISSP)</li>
+                    <li>Certified Information Security Manager (CISM)</li>
+                    <li>ISO 27001 Lead Implementer</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="card-grid">
+            <div class="card">
+                <img src="https://picsum.photos/seed/maria-gonzalez/120/120.jpg" alt="Maria Gonzalez" class="executive-photo">
+                <h3 style="margin-top:0;">Maria Gonzalez</h3>
+                <p><span class="status-tag">Directora Financiera (CFO)</span></p>
+                <p lang="es">Especialista en finanzas corporativas con experiencia en fusiones y adquisiciones transfronterizas.</p>
+                <p lang="en">Corporate finance specialist with experience in cross-border mergers and acquisitions.</p>
+                
+                <h4 lang="es">Experiencia Profesional</h4>
+                <h4 lang="en">Professional Experience</h4>
+                <ul lang="es">
+                    <li>2018-Presente: CFO, Alka Group SA</li>
+                    <li>2013-2018: Directora Financiera, Julius Bär (Zúrich)</li>
+                    <li>2009-2013: Gerente de M&A, Goldman Sachs (Frankfurt)</li>
+                </ul>
+                <ul lang="en">
+                    <li>2018-Present: CFO, Alka Group SA</li>
+                    <li>2013-2018: Finance Director, Julius Bär (Zurich)</li>
+                    <li>2009-2013: M&A Manager, Goldman Sachs (Frankfurt)</li>
+                </ul>
+                
+                <h4 lang="es">Formación Académica</h4>
+                <h4 lang="en">Education</h4>
+                <ul lang="es">
+                    <li>MBA, IE Business School (Madrid)</li>
+                    <li>Licenciatura en Administración y Dirección de Empresas, Universidad de Barcelona</li>
+                </ul>
+                <ul lang="en">
+                    <li>MBA, IE Business School (Madrid)</li>
+                    <li>Bachelor's in Business Administration, University of Barcelona</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <img src="https://picsum.photos/seed/hans-weber/120/120.jpg" alt="Hans Weber" class="executive-photo">
+                <h3 style="margin-top:0;">Hans Weber</h3>
+                <p><span class="status-tag">Director Jurídico</span></p>
+                <p lang="es">Abogado especializado en derecho financiero internacional y estructuración corporativa.</p>
+                <p lang="en">Lawyer specializing in international financial law and corporate structuring.</p>
+                
+                <h4 lang="es">Experiencia Profesional</h4>
+                <h4 lang="en">Professional Experience</h4>
+                <ul lang="es">
+                    <li>2019-Presente: Director Jurídico, Alka Group SA</li>
+                    <li>2014-2019: Socio, Lenz & Staehelin (Zúrich)</li>
+                    <li>2009-2014: Abogado Senior, Homburger (Zúrich)</li>
+                </ul>
+                <ul lang="en">
+                    <li>2019-Present: Legal Director, Alka Group SA</li>
+                    <li>2014-2019: Partner, Lenz & Staehelin (Zurich)</li>
+                    <li>2009-2014: Senior Associate, Homburger (Zurich)</li>
+                </ul>
+                
+                <h4 lang="es">Formación Académica</h4>
+                <h4 lang="en">Education</h4>
+                <ul lang="es">
+                    <li>Doctorado en Derecho, Universidad de Zúrich</li>
+                    <li>Master en Derecho (LL.M.), Harvard Law School</li>
+                </ul>
+                <ul lang="en">
+                    <li>PhD in Law, University of Zurich</li>
+                    <li>Master of Laws (LL.M.), Harvard Law School</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">4. Análisis Financiero</h2>
+        <h2 lang="en">4. Financial Analysis</h2>
+        
+        <div class="card">
+            <h3 lang="es">Resumen Financiero (últimos 3 años)</h3>
+            <h3 lang="en">Financial Summary (last 3 years)</h3>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th lang="es">Indicador</th>
+                        <th lang="en">Indicator</th>
+                        <th lang="es">2023</th>
+                        <th lang="es">2022</th>
+                        <th lang="es">2021</th>
+                        <th lang="en">2023</th>
+                        <th lang="en">2022</th>
+                        <th lang="en">2021</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td lang="es">Ingresos (CHF)</td>
+                        <td lang="en">Revenue (CHF)</td>
+                        <td>12.5M</td>
+                        <td>10.8M</td>
+                        <td>9.2M</td>
+                    </tr>
+                    <tr>
+                        <td lang="es">Beneficio Neto (CHF)</td>
+                        <td lang="en">Net Profit (CHF)</td>
+                        <td>3.8M</td>
+                        <td>3.1M</td>
+                        <td>2.4M</td>
+                    </tr>
+                    <tr>
+                        <td lang="es">Activos Totales (CHF)</td>
+                        <td lang="en">Total Assets (CHF)</td>
+                        <td>45.2M</td>
+                        <td>38.7M</td>
+                        <td>32.1M</td>
+                    </tr>
+                    <tr>
+                        <td lang="es">Patrimonio Neto (CHF)</td>
+                        <td lang="en">Equity (CHF)</td>
+                        <td>18.5M</td>
+                        <td>15.3M</td>
+                        <td>12.8M</td>
+                    </tr>
+                    <tr>
+                        <td lang="es">ROE</td>
+                        <td lang="en">ROE</td>
+                        <td>20.5%</td>
+                        <td>20.3%</td>
+                        <td>18.8%</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3 lang="es">Principales Clientes</h3>
+                <h3 lang="en">Key Clients</h3>
+                <ul lang="es">
+                    <li>Corporaciones multinacionales (40% de ingresos)</li>
+                    <li>Family offices de alto patrimonio (30% de ingresos)</li>
+                    <li>Instituciones financieras (20% de ingresos)</li>
+                    <li>Fondos de inversión privados (10% de ingresos)</li>
+                </ul>
+                <ul lang="en">
+                    <li>Multinational corporations (40% of revenue)</li>
+                    <li>High-net-worth family offices (30% of revenue)</li>
+                    <li>Financial institutions (20% of revenue)</li>
+                    <li>Private investment funds (10% of revenue)</li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 lang="es">Distribución Geográfica de Ingresos</h3>
+                <h3 lang="en">Geographic Revenue Distribution</h3>
+                <ul lang="es">
+                    <li>Suiza: 35%</li>
+                    <li>Unión Europea: 30%</li>
+                    <li>Asia-Pacífico: 20%</li>
+                    <li>América del Norte: 10%</li>
+                    <li>Otras regiones: 5%</li>
+                </ul>
+                <ul lang="en">
+                    <li>Switzerland: 35%</li>
+                    <li>European Union: 30%</li>
+                    <li>Asia-Pacific: 20%</li>
+                    <li>North America: 10%</li>
+                    <li>Other regions: 5%</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">5. Parámetros de la Operación SBLC</h2>
+        <h2 lang="en">5. SBLC Operation Parameters</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th lang="es">Concepto</th>
+                    <th lang="en">Concept</th>
+                    <th lang="es">Detalle</th>
+                    <th lang="en">Detail</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Instrument</td>
+                    <td lang="es">SBLC (Compra o Alquiler a confirmar)</td>
+                    <td lang="en">SBLC (Purchase or Lease TBC)</td>
+                </tr>
+                <tr>
+                    <td>Tranche Max.</td>
+                    <td>€ 250,000,000.00</td>
+                </tr>
+                <tr>
+                    <td>Protocol</td>
+                    <td>SWIFT MT760 / MT103</td>
+                </tr>
+                <tr>
+                    <td>Fee Protection</td>
+                    <td lang="es">IMFPA bajo normas ICC 600/800</td>
+                    <td lang="en">IMFPA under ICC 600/800 rules</td>
+                </tr>
+                <tr>
+                    <td lang="es">Bancos Emisores Preferidos</td>
+                    <td lang="en">Preferred Issuing Banks</td>
+                    <td lang="es">UBS, Credit Suisse, Julius Bär</td>
+                    <td lang="en">UBS, Credit Suisse, Julius Bär</td>
+                </tr>
+                <tr>
+                    <td lang="es">Plazo Típico</td>
+                    <td lang="en">Typical Term</td>
+                    <td lang="es">1 año con opción de renovación</td>
+                    <td lang="en">1 year with renewal option</td>
+                </tr>
+                <tr>
+                    <td lang="es">Proceso de Verificación</td>
+                    <td lang="en">Verification Process</td>
+                    <td lang="es">Due Diligence completo + KYC/AML</td>
+                    <td lang="en">Full Due Diligence + KYC/AML</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <section>
+        <h2 lang="es">6. Análisis de Riesgos</h2>
+        <h2 lang="en">6. Risk Analysis</h2>
+        
+        <div class="card-grid">
+            <div class="card">
+                <h3 lang="es">Riesgos Regulatorios</h3>
+                <h3 lang="en">Regulatory Risks</h3>
+                <ul>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Bajo riesgo de sanciones regulatorias</span><span lang="en">Low risk of regulatory sanctions</span></li>
+                    <li><span class="risk-indicator risk-medium"></span><span lang="es">Cumplimiento con estándares AML/KYC</span><span lang="en">Compliance with AML/KYC standards</span></li>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Licencias y permisos al día</span><span lang="en">Licenses and permits up to date</span></li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 lang="es">Riesgos Financieros</h3>
+                <h3 lang="en">Financial Risks</h3>
+                <ul>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Sólida posición de liquidez</span><span lang="en">Strong liquidity position</span></li>
+                    <li><span class="risk-indicator risk-medium"></span><span lang="es">Exposición a fluctuaciones cambiarias</span><span lang="en">Exposure to currency fluctuations</span></li>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Diversificación de ingresos adecuada</span><span lang="en">Adequate revenue diversification</span></li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 lang="es">Riesgos Operativos</h3>
+                <h3 lang="en">Operational Risks</h3>
+                <ul>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Sistemas de ciberseguridad robustos</span><span lang="en">Robust cybersecurity systems</span></li>
+                    <li><span class="risk-indicator risk-medium"></span><span lang="es">Dependencia de personal clave</span><span lang="en">Dependence on key personnel</span></li>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Procesos operativos bien documentados</span><span lang="en">Well-documented operational processes</span></li>
+                </ul>
+            </div>
+            
+            <div class="card">
+                <h3 lang="es">Riesgos Reputacionales</h3>
+                <h3 lang="en">Reputational Risks</h3>
+                <ul>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Historial limpio de controversias</span><span lang="en">Clean history of controversies</span></li>
+                    <li><span class="risk-indicator risk-medium"></span><span lang="es">Presencia en jurisdicciones de baja tributación</span><span lang="en">Presence in low-tax jurisdictions</span></li>
+                    <li><span class="risk-indicator risk-low"></span><span lang="es">Buenas relaciones con clientes y socios</span><span lang="en">Good relationships with clients and partners</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">7. Estrategia de PROPFASTINVEST GROUP LTD</h2>
+        <h2 lang="en">7. PROPFASTINVEST GROUP LTD Strategy</h2>
+        <div class="card highlight-card">
+            <ul lang="es">
+                <li>Uso de la entidad del Reino Unido para elevar el perfil institucional.</li>
+                <li>Exigencia de Carta de Encargo formal y acuerdo de protección de honorarios (IMFPA).</li>
+                <li>Canal de comunicación seguro directo con el CISO para protección de datos KYC.</li>
+                <li>Implementación de protocolos de verificación de dos factores para todas las comunicaciones.</li>
+                <li>Establecimiento de un comité de supervisión conjunta para operaciones de alto riesgo.</li>
+                <li>Desarrollo de un plan de contingencia para interrupciones operativas.</li>
+            </ul>
+            <ul lang="en">
+                <li>Use of UK entity to enhance institutional profile.</li>
+                <li>Requirement for formal Mandate Letter and Fee Protection Agreement (IMFPA).</li>
+                <li>Secure communication channel directly with CISO for KYC data protection.</li>
+                <li>Implementation of two-factor verification protocols for all communications.</li>
+                <li>Establishment of a joint oversight committee for high-risk operations.</li>
+                <li>Development of a contingency plan for operational disruptions.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section>
+        <h2 lang="es">8. Recomendaciones</h2>
+        <h2 lang="en">8. Recommendations</h2>
+        
+        <div class="card">
+            <h3 lang="es">Recomendaciones Estratégicas</h3>
+            <h3 lang="en">Strategic Recommendations</h3>
+            <ol lang="es">
+                <li>Establecer un protocolo de comunicación encriptado de extremo a extremo para todas las transacciones SBLC.</li>
+                <li>Realizar auditorías trimestrales de cumplimiento normativo en todas las jurisdicciones de operación.</li>
+                <li>Desarrollar un plan de sucesión para reducir la dependencia del personal clave.</li>
+                <li>Considerar la expansión a mercados emergentes con marcos regulatorios estables.</li>
+                <li>Implementar un sistema de monitoreo de riesgos en tiempo real.</li>
+            </ol>
+            <ol lang="en">
+                <li>Establish end-to-end encrypted communication protocol for all SBLC transactions.</li>
+                <li>Conduct quarterly regulatory compliance audits in all jurisdictions of operation.</li>
+                <li>Develop a succession plan to reduce dependence on key personnel.</li>
+                <li>Consider expansion to emerging markets with stable regulatory frameworks.</li>
+                <li>Implement a real-time risk monitoring system.</li>
+            </ol>
+        </div>
+        
+        <div class="card">
+            <h3 lang="es">Próximos Pasos</h3>
+            <h3 lang="en">Next Steps</h3>
+            <ul lang="es">
+                <li>Programar una reunión con el equipo ejecutivo de Alka Group SA para discutir los términos de la operación SBLC.</li>
+                <li>Completar el proceso de Due Diligence ampliado en un plazo de 15 días hábiles.</li>
+                <li>Preparar los documentos legales necesarios, incluyendo IMFPA y Carta de Encargo.</li>
+                <li>Establecer el canal de comunicación seguro con el CISO de Alka Group SA.</li>
+            </ul>
+            <ul lang="en">
+                <li>Schedule a meeting with Alka Group SA's executive team to discuss SBLC operation terms.</li>
+                <li>Complete the expanded Due Diligence process within 15 business days.</li>
+                <li>Prepare necessary legal documents, including IMFPA and Mandate Letter.</li>
+                <li>Establish secure communication channel with Alka Group SA's CISO.</li>
+            </ul>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p lang="es">© 2026 PROPFASTINVEST GROUP LTD. - Documento Privado y Confidencial</p>
+        <p lang="en">© 2026 PROPFASTINVEST GROUP LTD. - Private & Confidential Document</p>
+        <p lang="es">Este informe contiene información confidencial y está destinado únicamente para uso interno.</p>
+        <p lang="en">This report contains confidential information and is intended for internal use only.</p>
+    </footer>
+</div>
+
+<script>
+    function toggleLanguage() {
+        const esElements = document.querySelectorAll('[lang="es"]');
+        const enElements = document.querySelectorAll('[lang="en"]');
+        
+        if (esElements[0].style.display === 'none') {
+            esElements.forEach(el => el.style.display = 'block');
+            enElements.forEach(el => el.style.display = 'none');
+        } else {
+            esElements.forEach(el => el.style.display = 'none');
+            enElements.forEach(el => el.style.display = 'block');
+        }
+    }
+    
+    function openTab(evt, tabName) {
+        const tabPanes = document.getElementsByClassName('tab-pane');
+        const tabButtons = document.getElementsByClassName('tab-button');
+        
+        for (let i = 0; i < tabPanes.length; i++) {
+            tabPanes[i].classList.remove('active');
+        }
+        
+        for (let i = 0; i < tabButtons.length; i++) {
+            tabButtons[i].classList.remove('active');
+        }
+        
+        document.getElementById(tabName).classList.add('active');
+        evt.currentTarget.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
